@@ -1,19 +1,22 @@
-name: Flujo de Practica de Integracion continua.
+name:  Flujo de Practica de Integracion continua.
 
-on: push
+on:  push
 
 jobs:
   compilar:
-    runs-on: ubuntu-latest
+    runs-on:  ubuntu-latest
 
     steps:
-      - name: Configurar JDK
-        uses: actions/setup-java@v4
+      - name:  Configurar JDK
+        uses:  actions/setup-java@v4
         with:
-          java-version: '25'
-          distribution: 'temurin'
+          java-version:  '25'
+          distribution:  'temurin'
 
-      - name: Compilar con javac
-        run: |
+      -  name:  Chekout del codigo
+      -  uses:  actions/checkout@v5
+
+      -  name:  compilar javac
+          run: |
           mkdir compilados
           javac -d compilados fuentes/com/iescastelar/*.java
