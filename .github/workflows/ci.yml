@@ -1,42 +1,22 @@
-<<<<<<< HEAD
-name:  Flujo de Practica de Integracion continua.
-
-on:  push
-
-jobs:
-  compilar:
-    runs-on:  ubuntu-latest
-
-    steps:
-      - name:  Configurar JDK
-        uses:  actions/setup-java@v4
-        with:
-          java-version:  '25'
-          distribution:  'temurin'
-
-      -  name:  Chekout del codigo
-      -  uses:  actions/checkout@v5
-
-      -  name:  compilar javac
-          run: |
-=======
-name: Flujo de Práctica de IC.
+name: Flujo de Práctica de IC
 
 on: push
 
 jobs:
-  compilar:
-    runs-on: ubuntu-latest
+compilar:
+runs-on: ubuntu-latest
 
-    steps:
-      - name: Configurar JDK
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
+steps:
+- name: Configurar JDK
+uses: actions/setup-java@v5
+with:
+java-version: '25'
+distribution: 'temurin'
 
-      - name: Compilar con javac
-        run: |
->>>>>>> da857bfaf879639894b856b2a705ad762dadec0b
-          mkdir compilados
-          javac -d compilados fuentes/com/iescastelar/*.java
+- name: Checkout del código
+uses: actions/checkout@v5
+
+- name: Compilar con javac
+run: |
+mkdir compilados
+javac -d compilados fuentes/com/iescastelar/*java
