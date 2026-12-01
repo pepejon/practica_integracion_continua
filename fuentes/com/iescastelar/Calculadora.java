@@ -39,7 +39,6 @@ public class Calculadora {
      * @return  la suma de {@code a} y {@code b}
      */
 
-    public Integer  sumar(Integer a, Integer b) {
 
     public Integer sumar(Integer a, Integer b) {
 
