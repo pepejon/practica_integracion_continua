@@ -38,11 +38,11 @@ public class Calculadora {
      * @param b el segundo sumando
      * @return  la suma de {@code a} y {@code b}
      */
-<<<<<<< HEAD
+
     public Integer  sumar(Integer a, Integer b) {
-=======
+
     public Integer sumar(Integer a, Integer b) {
->>>>>>> da857bfaf879639894b856b2a705ad762dadec0b
+
         return a + b;
     }
 
