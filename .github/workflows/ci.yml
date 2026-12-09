@@ -40,7 +40,6 @@ jobs:
         run: |
           lib/spotbugs-4.10.5/bin/spotbugs -textui compilados
 
-
       - name: Generar Documentacion
         run: |
           javadoc -d docs -author -version fuentes/com/iescastelar/*.java
@@ -50,5 +49,5 @@ jobs:
         with:
           path: docs
 
-      -name: Publicar pages de github
-       uses: actions/deploy-pages@v5
+      - name: Publicar pages de github
+        uses: actions/deploy-pages@v5
