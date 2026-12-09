@@ -21,12 +21,21 @@ jobs:
           mkdir -p compilados
           javac -d compilados fuentes/com/iescastelar/*.java
 
-      - name: Descargar CheckStyle
+      - name: Descargar CheckStyle y SpotBugs
         run: |
           mkdir -p lib
-          curl -sSL -o lib/checkstyle.jar \
+          curl -fSL -o lib/checkstyle.jar \
             "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar"
+          curl -fSL -o lib/spotbugs.tgz \
+            "https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz"
+          tar -xzf lib/spotbugs.tgz
+          mv spotbugs-4.10.5 lib/
+          rm lib/spotbugs.tgz
 
       - name: Ejecutar CheckStyle
         run: |
           java -jar lib/checkstyle.jar -c herramientas/checkstyle.xml fuentes/com/iescastelar/*.java
+
+      - name: Ejecutar SpotBugs
+        run: |
+          lib/spotbugs-4.10.5/bin/spotbugs -textui compilados
