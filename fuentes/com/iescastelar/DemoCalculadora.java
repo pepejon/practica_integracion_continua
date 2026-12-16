@@ -31,7 +31,7 @@ package com.iescastelar;
  * que contiene errores intencionados. Compara la salida con el contrato
  * descrito en el Javadoc de cada método para detectar las discrepancias.</p>
  *
- * @authorJuan jose - IES Castelar
+ * * @author Juan jose - IES Castelar
  * @version 1.0
  * @since 1.0
  * @see Calculadora
