@@ -1,5 +1,27 @@
-Compilar:
-       javac -d compilados fuentes/com/iescastelar/*.java
+=== LINUX ===
 
-Ejecutar:
-       java -cp compilados com.iescastelar.DemoCalculadora
+Compilar código:
+    javac -d compilados fuentes/com/iescastelar/*.java
+
+Ejecutar la demo:
+    java -cp compilados com.iescastelar.DemoCalculadora
+
+Compilar tests:
+    javac -d compilados_pruebas -cp compilados:lib/junit-platform-console-standalone-1.14.5.jar pruebas/com/iescastelar/*.java
+
+Ejecutar tests:
+    java -jar lib/junit-platform-console-standalone-1.14.5.jar execute --class-path compilados:compilados_pruebas --scan-class-path compilados_pruebas
+
+=== WINDOWS (PowerShell) ===
+
+Compilar código:
+    javac -d compilados fuentes\com\iescastelar\*.java
+
+Ejecutar la demo:
+    java -cp compilados com.iescastelar.DemoCalculadora
+
+Compilar tests:
+    javac -d compilados_pruebas -cp "compilados;lib\junit-platform-console-standalone-1.14.5.jar" pruebas\com\iescastelar\*.java
+
+Ejecutar tests:
+    java -jar lib\junit-platform-console-standalone-1.14.5.jar execute --class-path "compilados;compilados_pruebas" --scan-class-path compilados_pruebas

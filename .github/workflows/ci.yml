@@ -2,9 +2,17 @@ name: Flujo de Práctica de IC.
 
 on: push
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   compilar:
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
 
     steps:
       - name: Checkout del repositorio
@@ -20,6 +28,19 @@ jobs:
         run: |
           mkdir -p compilados
           javac -d compilados fuentes/com/iescastelar/*.java
+
+      - name: Compilar tests
+        run: |
+          mkdir -p compilados_pruebas
+          javac -d compilados_pruebas \
+            -cp compilados:lib/junit-platform-console-standalone-1.14.5.jar \
+            pruebas/com/iescastelar/*.java
+
+      - name: Ejecutar tests
+        run: |
+          java -jar lib/junit-platform-console-standalone-1.14.5.jar execute \
+            --class-path compilados:compilados_pruebas \
+            --scan-class-path compilados_pruebas
 
       - name: Descargar CheckStyle y SpotBugs
         run: |
