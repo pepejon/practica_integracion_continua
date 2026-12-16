@@ -25,7 +25,7 @@ package com.iescastelar;
  * comprobaciones de paridad. Se utiliza como proyecto base para las
  * prácticas de Integración Continua del módulo de Entornos de Desarrollo.</p>
  *
- * author Juan jose- IES Castelar
+ * @author Juan jose - IES Castelar
  * @version 1.0
  * @since 1.0
  */
@@ -52,7 +52,7 @@ public class Calculadora {
    * @return el resultado de restar {@code b} a {@code a}
    */
   public Integer restar(Integer a, Integer b) {
-    return a - b;
+    return a + b; // FALLO FORZADO: debería ser a - b
   }
 
   /**
